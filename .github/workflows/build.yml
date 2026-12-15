@@ -1,0 +1,79 @@
+name: Build ExcellentEnchants
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      # JDK 21 is used by BuildTools for the 1.21.x versions, JDK 25 for 26.x and for the Maven build.
+      # The last version listed becomes the default JAVA_HOME.
+      - name: Set up JDK 21 and 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+
+      # Spigot server jars are not in any public Maven repo; BuildTools builds them into ~/.m2.
+      # They are cached so only the first run (or a version bump) pays the BuildTools cost.
+      - name: Cache Spigot jars
+        id: spigot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository/org/spigotmc
+          key: spigot-1.21.8-1.21.10-1.21.11-26.1.2-26.2-v1
+
+      - name: Build Spigot jars with BuildTools
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/buildtools"
+          cd "$RUNNER_TEMP/buildtools"
+          curl -fsSL -o BuildTools.jar https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+
+          M2=~/.m2/repository/org/spigotmc/spigot
+
+          # build <java home> <rev> <maven version> <needs mojang-remapped jar: yes/no>
+          build() {
+            local jhome="$1" rev="$2" mvnver="$3" remapped="$4"
+            local marker="$M2/$mvnver/spigot-$mvnver.jar"
+            local extra=""
+            if [ "$remapped" = "yes" ]; then
+              marker="$M2/$mvnver/spigot-$mvnver-remapped-mojang.jar"
+              extra="--remapped"
+            fi
+            if [ -f "$marker" ]; then
+              echo "Spigot $rev already cached, skipping."
+              return
+            fi
+            echo "::group::BuildTools $rev"
+            "$jhome/bin/java" -jar BuildTools.jar --rev "$rev" $extra --disable-java-check
+            echo "::endgroup::"
+            test -f "$marker" || { echo "Expected $marker after BuildTools $rev"; ls -R "$M2" || true; exit 1; }
+          }
+
+          build "$JAVA_HOME_21_X64" 1.21.8  1.21.8-R0.1-SNAPSHOT  yes
+          build "$JAVA_HOME_21_X64" 1.21.10 1.21.10-R0.1-SNAPSHOT yes
+          build "$JAVA_HOME_21_X64" 1.21.11 1.21.11-R0.2-SNAPSHOT yes
+          build "$JAVA_HOME_25_X64" 26.1.2  26.1.2-R0.1-SNAPSHOT  no
+          build "$JAVA_HOME_25_X64" 26.2    26.2-R0.1-SNAPSHOT    no
+
+      - name: Build plugin with Maven
+        run: mvn -B clean package
+
+      - name: Upload plugin jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExcellentEnchants
+          path: target/ExcellentEnchants-*.jar
+          if-no-files-found: error
