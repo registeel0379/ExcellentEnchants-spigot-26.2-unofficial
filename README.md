@@ -1,6 +1,25 @@
-<p align="center">
-  <img src="https://nightexpressdev.com/excellentenchants/banner.png">
-</p>
+<h1 align="center">ExcellentEnchants – 26.2 Unofficial Build</h1>
+
+> [!WARNING]
+> **This is an unofficial build. It is not made, endorsed, or supported by NightExpress.**
+>
+> It is a modified version of [ExcellentEnchants](https://github.com/nulli0n/ExcellentEnchants-spigot) by NightExpress, updated to run on Minecraft **26.2**. Please **do not** report problems with this build to NightExpress or in their Discord. Open an [issue on this repository](https://github.com/registeel0379/ExcellentEnchants-spigot-26.2-unofficial/issues) instead.
+>
+> When NightExpress releases official 26.2 support, use the [official version](https://github.com/nulli0n/ExcellentEnchants-spigot) instead of this one.
+
+## About this build
+
+- **Download:** [Releases](https://github.com/registeel0379/ExcellentEnchants-spigot-26.2-unofficial/releases)
+- **Based on:** ExcellentEnchants 5.4.3
+- **What changed:**
+  - Added Spigot 26.2 support (new `spigot-26.2` module)
+  - Built against Paper API 26.2 and nightcore 2.17.0
+  - No changes to enchantments, configs, or gameplay
+- **Requires:** nightcore **2.16.4 or newer**
+
+Everything below is the original project description from NightExpress. The wiki and documentation links go to the official ExcellentEnchants site and still apply to this build.
+
+---
 
 <p align="center">
 <b>ExcellentEnchants</b> is a lightweight and modern enchantments plugin that adds <b>80+ vanilla-like</b>, fully customizable enchantments to your server.
@@ -96,8 +115,18 @@ The following versions and platforms are supported:
 - [ProtocolLib](https://ci.dmulloy2.net/job/ProtocolLib/) - For enchantment descriptions in item tooltip (you need only one).
 
 ## Links
-- [**Website**](https://nightexpressdev.com/) - Check out my other plugins.
+
+**This unofficial build:**
+- [**Releases**](https://github.com/registeel0379/ExcellentEnchants-spigot-26.2-unofficial/releases) - Download the 26.2 build.
+- [**Issues**](https://github.com/registeel0379/ExcellentEnchants-spigot-26.2-unofficial/issues) - Report problems with this build.
+
+**Original project by NightExpress:**
+- [**Website**](https://nightexpressdev.com/) - NightExpress's other plugins.
 - [**Wiki**](https://nightexpressdev.com/excellentenchants/) - Learn how to configure the plugin.
-- [**Discord**](https://discord.gg/EwNFGsnGaW) - Get support, ask questions.
-- [**Github**](https://github.com/nulli0n/ExcellentEnchants-spigot) - Check out the source code.
-- [**Donate**](https://ko-fi.com/nightexpress) - Support me and my work.
+- [**Discord**](https://discord.gg/EwNFGsnGaW) - Support for the **official** plugin only.
+- [**Github**](https://github.com/nulli0n/ExcellentEnchants-spigot) - Original source code.
+- [**Donate**](https://ko-fi.com/nightexpress) - Support the original author.
+
+## License
+
+ExcellentEnchants is licensed under the [GPL-3.0 License](LICENSE). This repository is a modified version of the original project by NightExpress, and all of its source code, including the changes, is available here under the same license.
